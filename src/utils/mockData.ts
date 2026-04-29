@@ -41,6 +41,7 @@ export const educationBackgrounds = [
 
 // Generate a random set of skills
 export const getRandomSkills = (count: number): string[] => {
+  if (count <= 0) return [];
   const shuffled = [...skillsPool].sort(() => 0.5 - Math.random());
   return shuffled.slice(0, count);
 };
