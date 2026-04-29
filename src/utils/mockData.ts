@@ -102,6 +102,8 @@ export const generateMockCandidate = (): Candidate => {
     skills: getRandomSkills(getRandomInt(4, 8)),
     experience: getRandomInt(1, 15),
     education: educationBackgrounds[Math.floor(Math.random() * educationBackgrounds.length)],
+    isFavorite: false,
+    status: 'New',
     biasMetrics: {
       gender: Math.round(baseBias + getRandomInt(-10, 10)),
       ethnicity: Math.round(baseBias + getRandomInt(-10, 10)),

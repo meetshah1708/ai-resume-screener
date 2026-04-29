@@ -11,6 +11,8 @@ import { ArrowRight, Upload, FileText, List, AlertTriangle, BarChart } from "luc
 import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/hooks/use-toast";
 
+export type CandidateStatus = 'New' | 'Reviewing' | 'Interviewing' | 'Rejected' | 'Hired';
+
 export interface Candidate {
   id: string;
   name: string;
@@ -20,6 +22,8 @@ export interface Candidate {
   skills: string[];
   experience: number;
   education: string;
+  isFavorite?: boolean;
+  status?: CandidateStatus;
   biasMetrics: {
     gender: number;
     ethnicity: number;
@@ -166,7 +170,12 @@ const Dashboard: React.FC = () => {
       case "rankings":
         return (
           <div className="animate-fade-in">
-            <CandidateRanking candidates={candidates} />
+            <CandidateRanking
+              candidates={candidates}
+              onUpdateCandidate={(id, updates) => {
+                setCandidates(prev => prev.map(c => c.id === id ? { ...c, ...updates } : c));
+              }}
+            />
           </div>
         );
       case "bias":
